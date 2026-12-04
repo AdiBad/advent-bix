@@ -1,3 +1,7 @@
+"""
+Goal: Find the largest substring present in given FASTA file according
+to a list of accepted substrings.
+"""
 import pandas as pd
 from Bio import SeqIO
 

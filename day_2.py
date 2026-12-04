@@ -1,3 +1,7 @@
+"""
+Goal: Find all occurances of restriction enzyme's nick-sites based on forward 
+and reverse compliment sequence of given FASTA file.
+"""
 import re
 
 from Bio import SeqIO
@@ -18,6 +22,9 @@ letter_map={
     'Y':['C','T']
 }
 def restriction_enzyme_permutations(word: str) -> list[str]:
+    """
+    Recursively permute every letter referred in letter_map.
+    """
     if not word:
         return [""]
     return [first + rest
@@ -32,7 +39,7 @@ seq_len=len(sequence)
 # extend sequence by just enough to catch a site if present
 sequence+=str(next(SeqIO.parse(wreath_fasta, 'fasta')).seq)[
                 :len(restriction_sites[0])-1]
-
+# count positions for both forward and complimentary strand
 positions=[]
 for site in restriction_sites:
     positions.extend([m.start()+4 
