@@ -83,3 +83,4 @@ for (start, end) in pep_loc.keys():
         glittered_letters.append(fetch_glitterd_aa(
                 peptide_frag, reference_weights=reference_weights))
 print(glittered_letters)
+# KINDNESS IS MAGIC
