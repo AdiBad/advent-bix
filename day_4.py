@@ -59,8 +59,6 @@ def fetch_glitterd_aa(peptide_frag:str, reference_weights:list)->str:
     # in loop below
     peptide_frag+='X'
     for idx in enumerate(peptide_frag[:-1], 1):
-        if idx[0]==len(peptide_frag)-1:
-            continue
         front_frag = peptide_frag[:idx[0]]
         front_frag_weight = aa_frag_weight(front_frag, front_frag=True)
         if front_frag_weight+threshold == reference_weights[idx[0]-1]:
@@ -79,7 +77,8 @@ for (start, end) in pep_loc.keys():
         reference_weights = sorted(
             pep_loc[(start, end)]['front_frag']+[
                 calc_front_offset(x, precursor) 
-                for x in pep_loc[(start, end)]['back_frag']])
+                for x in pep_loc[(start, end)]['back_frag']])+[
+        precursor-18] #total weight of the peptide_frag        
         print(peptide_frag, f'HAS {n_glitter} GLITTERS')
         glittered_letters.append(fetch_glitterd_aa(
                 peptide_frag, reference_weights=reference_weights))
